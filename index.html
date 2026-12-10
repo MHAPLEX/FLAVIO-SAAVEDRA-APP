@@ -1,0 +1,108 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="BIO RITMO">
+<meta name="theme-color" content="#07090e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>BIO RITMO</title>
+<style>
+:root{--bg:#07090e;--s:#0d1018;--s2:#141820;--b:#222b3a;--g:#c8a94e;--g2:#e2c96e;--t:#dde3ef;--m:#7d8aa5;--ok:#27c47a;--no:#e05252}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:16px system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;background:#07090ef2;border-bottom:1px solid #c8a94e33;z-index:5}
+header b{letter-spacing:2px;color:var(--g2)}header span{color:var(--m);font-size:13px;flex:1}
+nav{display:flex;gap:4px;padding:8px 12px;max-width:520px;margin:auto}nav button{flex:1;white-space:nowrap}
+main{max-width:520px;margin:0 auto;padding:4px 14px 60px}
+button,select,input{font:inherit;color:var(--t);background:var(--s2);border:1px solid var(--b);border-radius:9px;padding:9px 12px;max-width:100%}
+button{cursor:pointer}button.on,.gold{background:var(--g);color:#14110a;border-color:var(--g);font-weight:700}
+.card{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px;margin:10px 0}
+.card h3{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+.r,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;flex-wrap:wrap}
+.row{background:var(--s);border:1px solid var(--b);border-left:4px solid var(--ok);border-radius:10px;padding:8px 10px}
+.row span{flex:1}.row.ocupado{border-left-color:var(--no)}.row.almuerzo{border-left-color:#e0a030}.row.general{border-left-color:var(--m)}
+.big{font-size:42px;font-weight:800;color:var(--g2)}.big small{font-size:18px}.big.s{font-size:26px}
+.bar{height:8px;background:var(--s2);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--g)}
+.g{color:var(--g2);font-weight:700;margin-bottom:6px}.chips{display:flex;gap:6px;margin:10px 0}.chips button{flex:1}
+.login{max-width:340px;margin:18vh auto;padding:20px;display:grid;gap:10px;text-align:center}.login h1{color:var(--g2);letter-spacing:3px}
+input.sr{width:92px;text-align:center}pre{background:var(--s2);padding:10px;border-radius:8px;margin:10px 0;white-space:pre-wrap}
+.pendiente{color:var(--g2)}.aprobada{color:var(--ok)}.rechazada{color:var(--no)}small,i,label{color:var(--m);font-size:12px}
+</style></head><body><div id="app"></div>
+<script src="exercises.js"></script>
+<script type="module">
+import{cfg}from'./firebase-config.js';
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import{getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,collection,onSnapshot,query,where,increment}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s),J=(a,f)=>a.map(f).join(''),pad=n=>String(n).padStart(2,'0');
+const DOM='@bioritmo.app',ADMIN='admin'+DOM,HOURS=[...Array(16)].map((_,i)=>i+5);
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const hr=h=>`${pad(h)}:00–${pad(h+1)}:00`,ini=(d,h)=>new Date(`${d}T${pad(h)}:00:00`).getTime(),dow=d=>new Date(d+'T12:00:00').getDay();
+const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],fd=d=>DN[dow(d)].slice(0,3)+' '+Number(d.slice(8));
+const defE=(d,h)=>dow(d)>0&&dow(d)<6&&h>=6&&h<10?'general':'libre';
+const EL={libre:'Disponible',ocupado:'Ocupado',almuerzo:'Almuerzo',general:'Turno general'};
+const FO=['Descanso','Inferior','Superior','Core','Glúteos','Full body'],GL=/gl[uú]te|cadera|hip|puente|patada|abduc/i;
+const pool=f=>{if(f=='Glúteos'){const g=EXS.inferior.filter(x=>GL.test(x));return g.length?g:EXS.inferior}return({Inferior:EXS.inferior,Superior:EXS.superior,Core:EXS.core,'Full body':EXS.fullbody}[f]||[])};
+const S={tab:'i',cd:1,reqs:[],slots:{},users:{},draft:{}};window.S=S;
+let un=[],su,app2;
+const clean=()=>{un.forEach(f=>f());un=[];su&&su();su=null};
+const sl=(d,h)=>S.slots[d+'_'+pad(h)]||{date:d,h,estado:defE(d,h)},kid=s=>s.date+'_'+pad(s.h);
+const mine=()=>Object.values(S.slots).filter(s=>s.cid==S.user.uid&&s.estado=='ocupado'&&s.ini+36e5>Date.now()).sort((a,b)=>a.ini-b.ini);
+const ok12=s=>s.ini-Date.now()>=432e5,pend=id=>S.reqs.some(r=>r.origId==id&&r.estado=='pendiente');
+const rnd=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';return[...crypto.getRandomValues(new Uint8Array(8))].map(x=>c[x%c.length]).join('')};
+const snapSlots=q=>{S.slots={};q.forEach(d=>S.slots[d.id]=d.data())};
+const ref=()=>{if(S.tab!='p')draw()};
+const rq=(tipo,o,x)=>addDoc(collection(db,'requests'),{uid:S.user.uid,nombre:S.me.nombre,tipo,origId:kid(o),fecha:o.date,h:o.h,estado:'pendiente',creado:Date.now(),...x});
+const V={};
+V.ci=()=>{const m=S.me||{paquete:0,usadas:0},d=S.plan?.dias?.[new Date().getDay()],pc=m.paquete?Math.min(100,m.usadas/m.paquete*100):0;
+return`<div class="card"><h3>Mis sesiones</h3><div class="big">${m.usadas}<small> / ${m.paquete}</small></div><div class="bar"><i style="width:${pc}%"></i></div><p>Te quedan <b>${Math.max(0,m.paquete-m.usadas)}</b></p></div>
+<div class="card"><h3>Entrenamiento de hoy · ${DN[new Date().getDay()]}</h3>${d&&d.foco!='Descanso'&&d.ej?.length?`<p class="g">${d.foco}</p>`+J(d.ej,(e,i)=>`<div class="r"><span>${i+1}. ${e.n}</span><b>${e.sr}</b></div>`):'<p>Hoy no tienes rutina asignada. ¡Descansa!</p>'}</div>
+<div class="card"><h3>Próximas sesiones</h3>${mine().length?J(mine(),s=>{const id=kid(s);return`<div class="r"><span>${fd(s.date)} · ${hr(s.h)}</span>${pend(id)?'<b class="pendiente">Pendiente</b>':`<span>${ok12(s)?`<button onclick="A.cambiar('${id}')">Cambiar</button> `:''}<button onclick="A.canc('${id}')">Cancelar</button></span>`}</div>`}):'<p>No tienes sesiones agendadas esta semana.</p>'}</div>`};
+V.ch=()=>{const d=ymd(addD(S.cd)),m=mine().filter(s=>ok12(s)&&!pend(kid(s)));if(!m.find(s=>kid(s)==S.orig))S.orig=m[0]&&kid(m[0]);
+const fr=HOURS.filter(h=>sl(d,h).estado=='libre'&&ini(d,h)>Date.now());
+return`<div class="chips">${J(['Hoy','Mañana','Pasado'],(t,i)=>`<button class="${S.cd==i?'on':''}" onclick="A.cd(${i})">${t}</button>`)}</div>
+${m.length?`<label>Sesión que quieres cambiar</label><select onchange="S.orig=this.value">${J(m,s=>`<option value="${kid(s)}" ${kid(s)==S.orig?'selected':''}>${fd(s.date)} ${hr(s.h)}</option>`)}</select>`:'<p><small>Para pedir cambio necesitas una sesión agendada con 12 horas o más de anticipación.</small></p>'}
+<h3 class="g" style="margin-top:12px">Horarios libres en tiempo real</h3>${fr.length?J(fr,h=>`<div class="row"><span>${hr(h)}${h==20?' <i>último del día</i>':''}</span>${S.orig?`<button class="gold" onclick="A.pedir('${d}',${h})">Solicitar</button>`:''}</div>`):'<p>No hay horarios libres este día.</p>'}
+<h3 class="g" style="margin-top:12px">Mis solicitudes</h3>${J([...S.reqs].sort((a,b)=>b.creado-a.creado).slice(0,5),r=>`<div class="r"><span>${r.tipo=='cancelar'?'Cancelar':'Cambio'} ${fd(r.fecha)} ${hr(r.h)}${r.tipo=='cambio'?` → ${fd(r.nfecha)} ${hr(r.nh)}`:''}</span><b class="${r.estado}">${r.estado}</b></div>`)||'<p><small>Sin solicitudes.</small></p>'}`};
+V.ah=()=>`<input type="date" value="${S.date}" onchange="A.date(this.value)" style="width:100%;margin:6px 0">`+J(HOURS,h=>{const s=sl(S.date,h);return`<div class="row ${s.estado}"><span>${hr(h)}${h==20?' <i>último</i>':''}</span><select onchange="A.est('${S.date}',${h},this.value)">${J(Object.keys(EL),e=>`<option value="${e}" ${e==s.estado?'selected':''}>${EL[e]}</option>`)}</select>${s.estado=='ocupado'?`<select onchange="A.cli('${S.date}',${h},this.value)"><option value="">— cliente —</option>${J(Object.entries(S.users),([id,u])=>`<option value="${id}" ${id==s.cid?'selected':''}>${u.nombre}</option>`)}</select>`:''}</div>`});
+V.as=()=>{const L=[...S.reqs].sort((a,b)=>(a.estado=='pendiente'?0:1)-(b.estado=='pendiente'?0:1)||b.creado-a.creado).slice(0,25);
+return L.length?J(L,r=>`<div class="card"><b>${r.nombre}</b> · ${r.tipo=='cancelar'?'cancela':'cambia'} ${fd(r.fecha)} ${hr(r.h)}${r.tipo=='cambio'?` → <b>${fd(r.nfecha)} ${hr(r.nh)}</b>`:''}<div class="r">${r.estado=='pendiente'?`<button class="gold" onclick="A.ok('${r.id}')">Aprobar</button><button onclick="A.no('${r.id}')">Rechazar</button>`:`<b class="${r.estado}">${r.estado}</b>`}</div></div>`):'<p>Sin solicitudes.</p>'};
+V.ac=()=>J(Object.entries(S.users).sort((a,b)=>a[1].usuario>b[1].usuario?1:-1),([id,u])=>`<div class="card"><div class="r"><b>${u.nombre}</b><small>@${u.usuario}</small></div><div class="r"><span class="big s">${u.usadas}/${u.paquete}</span><span><button onclick="A.ses('${id}',-1)">−1</button> <button class="gold" onclick="A.ses('${id}',1)">+1 sesión</button></span></div><div class="r"><button onclick="A.paq('${id}')">Paquete</button><button onclick="A.nom('${id}')">Renombrar</button></div></div>`)+`<div class="card"><h3>Crear cuentas</h3><button class="gold" onclick="A.diez()">Crear 10 cuentas (cliente01–10)</button><div class="r"><input id="nn" placeholder="Nombre"><input id="nu" placeholder="usuario" autocapitalize="none"></div><button onclick="A.uno()">Crear 1 cuenta</button>${S.cred?`<pre>${S.cred}</pre><button onclick="navigator.clipboard.writeText(S.cred)">Copiar</button>`:''}</div>`;
+V.ap=()=>`<select onchange="A.pc(this.value)" style="width:100%;margin:6px 0"><option value="">Elige cliente</option>${J(Object.entries(S.users),([id,u])=>`<option value="${id}" ${id==S.pc?'selected':''}>${u.nombre}</option>`)}</select>`+(S.pc?J([1,2,3,4,5,6,0],d=>{const x=S.draft[d]||{foco:'Descanso',ej:[]},p=pool(x.foco);return`<div class="card"><div class="r"><b>${DN[d]}</b><select onchange="A.foco(${d},this.value)">${J(FO,f=>`<option ${f==x.foco?'selected':''}>${f}</option>`)}</select>${p.length?`<button onclick="A.gen(${d})">Generar</button>`:''}</div>${J(x.ej,(e,i)=>`<div class="r"><span>${e.n}</span><span><input class="sr" value="${e.sr}" oninput="A.sr(${d},${i},this.value)"> <button onclick="A.del(${d},${i})">✕</button></span></div>`)}${p.length?`<select onchange="A.add(${d},this.value)"><option value="">+ Agregar ejercicio</option>${J(p,n=>`<option>${n}</option>`)}</select>`:''}</div>`})+'<button class="gold" style="width:100%" onclick="A.save()">Guardar plan</button>':'');
+function draw(){const a=$('#app');if(!S.user){a.innerHTML=`<div class="login"><h1>BIO RITMO</h1><small>Entrenamiento personalizado</small><input id="u" placeholder="Usuario" autocapitalize="none" autocomplete="username"><input id="p" type="password" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key=='Enter')A.login()"><button class="gold" onclick="A.login()">Entrar</button><small id="err"></small></div>`;return}
+const t=S.admin?[['h','Horarios'],['s','Solicitudes'+(S.pend?` (${S.pend})`:'')],['c','Clientes'],['p','Planes']]:[['i','Inicio'],['h','Horarios']];
+a.innerHTML=`<header><b>BIO RITMO</b><span>${S.admin?'Entrenador':S.me?.nombre||''}</span><button onclick="A.out()">Salir</button></header><nav>${J(t,([k,n])=>`<button class="${S.tab==k?'on':''}" onclick="A.tab('${k}')">${n}</button>`)}</nav><main>${V[(S.admin?'a':'c')+S.tab]()}</main>`}
+async function crear(usuario,nombre){app2=app2||initializeApp(cfg,'sec');const a2=getAuth(app2),k=rnd();try{const c=await createUserWithEmailAndPassword(a2,usuario+DOM,k);await setDoc(doc(db,'users',c.user.uid),{nombre,usuario,paquete:12,usadas:0});await signOut(a2);return`${usuario}   ${k}`}catch(e){return`${usuario}   (error: ${e.code})`}}
+const A=window.A={
+ async login(){const u=$('#u').value.trim().toLowerCase();try{await signInWithEmailAndPassword(auth,u.includes('@')?u:u+DOM,$('#p').value)}catch(e){$('#err').textContent='Usuario o contraseña incorrectos'}},
+ out:()=>signOut(auth),tab(k){S.tab=k;draw()},cd(i){S.cd=i;draw()},
+ date(v){S.date=v;slotSub()},
+ cambiar(id){S.orig=id;S.tab='h';S.cd=1;draw()},
+ async canc(id){if(!confirm('¿Cancelar este entrenamiento? Se le avisará a tu entrenador.'))return;await rq('cancelar',S.slots[id]);alert('Aviso enviado ✓')},
+ async pedir(nd,nh){const o=S.slots[S.orig];if(!o||!ok12(o))return alert('El cambio requiere 12 horas de anticipación.');if(!confirm(`¿Pedir cambio a ${fd(nd)} ${hr(nh)}?`))return;await rq('cambio',o,{nuevoId:nd+'_'+pad(nh),nfecha:nd,nh});alert('Solicitud enviada ✓')},
+ est(d,h,e){const o=sl(d,h);return setDoc(doc(db,'slots',d+'_'+pad(h)),{date:d,h,estado:e,cid:e=='ocupado'?o.cid||null:null,ini:ini(d,h)})},
+ cli(d,h,c){return setDoc(doc(db,'slots',d+'_'+pad(h)),{date:d,h,estado:'ocupado',cid:c||null,ini:ini(d,h)})},
+ async ok(id){const r=S.reqs.find(x=>x.id==id);
+  if(r.tipo=='cambio'){const n=await getDoc(doc(db,'slots',r.nuevoId));if((n.exists()?n.data().estado:defE(r.nfecha,r.nh))!='libre')return alert('Ese horario ya no está libre');await setDoc(doc(db,'slots',r.nuevoId),{date:r.nfecha,h:r.nh,estado:'ocupado',cid:r.uid,ini:ini(r.nfecha,r.nh)})}
+  await setDoc(doc(db,'slots',r.origId),{date:r.fecha,h:r.h,estado:'libre',cid:null,ini:ini(r.fecha,r.h)});await updateDoc(doc(db,'requests',id),{estado:'aprobada'})},
+ no:id=>updateDoc(doc(db,'requests',id),{estado:'rechazada'}),
+ ses(id,n){const u=S.users[id];if(u.usadas+n<0)return;return updateDoc(doc(db,'users',id),{usadas:increment(n)})},
+ paq(id){const n=parseInt(prompt('Sesiones del paquete:',S.users[id].paquete));if(n>=0)updateDoc(doc(db,'users',id),{paquete:n})},
+ nom(id){const n=prompt('Nombre:',S.users[id].nombre);if(n)updateDoc(doc(db,'users',id),{nombre:n})},
+ async diez(){if(!confirm('¿Crear cliente01 a cliente10?'))return;let o=[];for(let i=1;i<=10;i++)o.push(await crear('cliente'+pad(i),'Cliente '+pad(i)));S.cred=o.join('\n');draw()},
+ async uno(){const n=$('#nn').value.trim(),u=$('#nu').value.trim().toLowerCase();if(!n||!u)return;S.cred=await crear(u,n);draw()},
+ async pc(id){S.pc=id;S.draft=id?((await getDoc(doc(db,'plans',id))).data()?.dias||{}):{};draw()},
+ foco(d,f){S.draft[d]={foco:f,ej:[]};draw()},
+ gen(d){const f=S.draft[d].foco;S.draft[d].ej=[...pool(f)].sort(()=>Math.random()-.5).slice(0,6).map(n=>({n,sr:f=='Core'?'3×30s':'3×12'}));draw()},
+ sr(d,i,v){S.draft[d].ej[i].sr=v},del(d,i){S.draft[d].ej.splice(i,1);draw()},
+ add(d,n){if(n){S.draft[d].ej.push({n,sr:'3×12'});draw()}},
+ async save(){await setDoc(doc(db,'plans',S.pc),{dias:S.draft});alert('Plan guardado ✓')}};
+function slotSub(){su&&su();su=onSnapshot(query(collection(db,'slots'),where('date','==',S.date)),q=>{snapSlots(q);ref()})}
+onAuthStateChanged(auth,u=>{clean();S.user=u;S.admin=u?.email==ADMIN;S.slots={};S.users={};S.reqs=[];S.me=S.plan=null;S.tab=S.admin?'h':'i';
+ if(u&&S.admin){S.date=ymd(new Date());slotSub();un=[onSnapshot(collection(db,'users'),q=>{S.users={};q.forEach(d=>S.users[d.id]=d.data());ref()}),onSnapshot(collection(db,'requests'),q=>{S.reqs=q.docs.map(d=>({id:d.id,...d.data()}));S.pend=S.reqs.filter(r=>r.estado=='pendiente').length;ref()})]}
+ else if(u){const ds=[...Array(7)].map((_,i)=>ymd(addD(i)));un=[onSnapshot(doc(db,'users',u.uid),d=>{S.me=d.data();draw()}),onSnapshot(doc(db,'plans',u.uid),d=>{S.plan=d.data();draw()}),onSnapshot(query(collection(db,'slots'),where('date','in',ds)),q=>{snapSlots(q);draw()}),onSnapshot(query(collection(db,'requests'),where('uid','==',u.uid)),q=>{S.reqs=q.docs.map(d=>({id:d.id,...d.data()}));draw()})]}
+ draw()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.user&&!S.admin)location.reload()});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+$('#app').innerHTML='<p class="login">Cargando…</p>';
+</script></body></html>
