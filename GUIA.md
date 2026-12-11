@@ -28,5 +28,15 @@ Abrir el link en **Safari** → botón Compartir → **Añadir a pantalla de ini
 
 ## Notas
 - Si un cliente olvida su clave: en Firebase → Authentication borra su usuario y créalo de nuevo desde la app (con otro usuario o el mismo).
-- Cambios con 12 h de anticipación (lo valida el servidor); cancelar se permite siempre como aviso.
+- Cambios con 24 h de anticipación (lo valida el servidor); cancelar se permite siempre como aviso.
 - Las claves de `firebase-config.js` son públicas por diseño; la seguridad está en las reglas de Firestore.
+
+## Actualización: datos del cliente, historial y cancelaciones
+- Tras subir los archivos nuevos, **vuelve a publicar `firestore.rules`** en Firebase (Reglas → pegar → Publicar); sin eso las funciones nuevas darán error de permisos.
+- Cancelar el mismo día descuenta ½ sesión (se aplica cuando tú apruebas la solicitud). Cancelar con anticipación no descuenta.
+- Para registrar tus sesiones usa Clientes → ✓ Sesión de hoy (queda en el historial).
+
+## Actualización: abonos, nutrición, ranking y fichas de ejercicio
+- Vuelve a publicar `firestore.rules` (hay colecciones nuevas: ejercicios, config, ranking, agua, comidas).
+- Clientes → al final: **Datos de pago** (WhatsApp, Yape, BCP, CCI y la imagen del QR) → Guardar. Se guardan en Firebase, no en el código público.
+- En Planes, toca ⓘ junto a un ejercicio para pegar su link de YouTube y editar la explicación (vale para todos los clientes).
