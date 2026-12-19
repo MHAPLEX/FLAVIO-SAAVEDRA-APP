@@ -11,5 +11,5 @@ window.BRAND={
   first_hour:5, last_hour:20,
   hours:{0:[8,14],1:[5,23],2:[5,23],3:[5,23],4:[5,23],5:[5,22],6:[7,15]},
   hoursText:'Lun–Jue 5:00–23:00 · Vie 5:00–22:00 · Sáb 7:00–15:00 · Dom 8:00–14:00',
-  accent:'#b6f500'
+  accent:'#38bdf8'
 };
