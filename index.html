@@ -203,6 +203,14 @@ input[type=range]{width:100%;accent-color:var(--g);margin:4px 0 2px}
 .fl{margin:4px 0}
 .fr{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-bottom:1px solid var(--b);font-size:12.5px}
 .fr:last-child{border-bottom:0}.fr em{font-style:normal;color:var(--m);font-size:11.5px}
+.ckh{font-size:10.5px;letter-spacing:.12em;color:var(--g);margin:16px 0 2px;font-weight:800;text-transform:uppercase}
+.ckr{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--b)}
+.ckr>span{flex:1;font-size:14px;line-height:1.25}
+.ckr>span i{font-style:normal;color:var(--m);font-weight:400}
+.ckr em{font-style:normal;display:block;color:var(--m);font-size:11px;margin-top:1px}
+.ckr input{width:108px;flex:none;text-align:center;font-size:17px;font-weight:700;padding:10px 6px}
+.ckr.ckd input{width:150px;font-size:14px;font-weight:400}
+.ckr input:placeholder-shown{font-weight:400;color:var(--m)}
 em.nb{background:var(--g);color:#04141f;font-style:normal;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;flex:none}
 #splash .sbx{max-width:520px;margin:0 auto;width:100%}
 .ck,.pe{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px}.ck{background:var(--g);color:#04141f;font-weight:800}.pe{border:1.5px dashed #1e5f7d;color:#38bdf8}
@@ -460,7 +468,7 @@ const mkBan=()=>BR.editable&&!(BR.trainer||'').trim()?`<div class="ban" style="b
 const mkHTML=()=>{if(!S.mk)return'';return`<div class="modal"><div class="sheet vw"><div class="r"><h3>🎨 Mi marca</h3><button onclick="A.mk(0)">✕</button></div><p><small>Así se verá tu app para tus clientes. Todo es opcional y lo puedes cambiar cuando quieras.</small></p><div class="f"><label><small>Tu nombre completo</small><input id="mk1" value="${esc(BR.trainer||'')}" placeholder="Ej. Ana Pérez"></label><label><small>Cómo te llaman tus clientes (para saludos)</small><input id="mk2" value="${esc(BR.first==='Tu entrenador'?'':BR.first||'')}" placeholder="Ej. Ana"></label><label><small>Gimnasio o lugar (opcional)</small><input id="mk3" value="${esc(BR.gym=='Mi gimnasio'?'':BR.gym||'')}" placeholder="Ej. Gym Fuerza"></label><label><small>Frase debajo del título (opcional)</small><input id="mk4" value="${esc(BR.tagline||'')}" placeholder="Bienestar y entrenamiento"></label><label><small>Color principal</small><input id="mk5" type="color" value="${BR.accent&&BR.accent[0]=='#'&&BR.accent.length==7?BR.accent:'#1b9366'}" style="height:46px;padding:4px"></label><label><small>Tu logo (opcional, cuadrado)</small><input id="mk6" type="file" accept="image/*" onchange="A.mkLogo(this)"></label>${BR.logo?`<img src="${BR.logo}" style="width:72px;height:72px;border-radius:5px;object-fit:cover">`:''}</div><div class="chips2"><button class="gold" onclick="A.mkSave()">Guardar</button><button onclick="A.mkReset()">Volver al logo general</button></div></div></div>`};
 const nomDe=c=>c&&S.users[c]?String(S.users[c].nombre||'').split(' ')[0]:null;
 const dmHTML=()=>S.dm?`<div class="modal" onclick="if(event.target==this)A.dmc()"><div class="sheet"><div class="r"><h3>Copiar ${fd(S.date)} a…</h3><button onclick="A.dmc()">✕</button></div><div class="r"><button onclick="A.dmsel('lv')">Marcar lunes a viernes</button><button onclick="A.dmsel('all')">Todos</button></div><div class="dots">${J([...Array(21)].map((_,i)=>dsh(S.date,i+1)),d=>`<label class="slot"><input type="checkbox" class="dmc" value="${d}"> ${fd(d)}</label>`)}</div><label class="r"><span>Incluir clientes asignados (sesiones fijas)</span><input type="checkbox" id="dmcli"></label><button class="gold" onclick="A.dupgo()">Copiar horario</button></div></div>`:'';
-const VER='v23 · 19 dic';
+const VER='v23b · 19 dic';
 const limpia=t=>String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/(\d)\s?[–-]\s?(\d)/g,'$1 a $2').replace(/\bml\b/g,'mililitros').replace(/[✓✔✗✘○●]/g,'').replace(/[·→•]/g,',').replace(/\s+/g,' ').trim();
 const ses=n=>`${n} ${n==1?'sesión':'sesiones'}`;
 const resumenTxt=()=>{const en=S.lang=='en',m=S.me||{},n=(m.nombre||'').split(' ')[0],t=ymd(new Date()),left=Math.max(0,(m.paquete||0)-(m.usadas||0)),p=dp(S.plan,t),nx=mine()[0],lib=d=>HOURS.filter(h=>sl(d,h).estado=='libre'&&ini(d,h)>Date.now()).map(h=>hm(h)),lh=lib(t),lm=lib(dsh(t,1)),c=curT(),ci=TRAMOS.indexOf(c),sem=wk().slice(-2).map(([a,b])=>S.hist.filter(h=>h.tipo=='sesion'&&h.fecha>=a&&h.fecha<=b).length),lst=a=>a.slice(0,5).join(', ')+(a.length>5?E(' y otros más',' and more'):''),ses=k=>en?`${k} ${k==1?'session':'sessions'}`:`${k} ${k==1?'sesión':'sesiones'}`,f=p&&p.foco!='Descanso'?(en?FOCOEN[p.foco]||p.foco:FOCO_TXT[p.foco]||p.foco):'';
@@ -549,12 +557,16 @@ const t='\ufeff'+rows.map(r=>r.map(csvq).join(',')).join('\r\n'),a=document.crea
 const chkExp=()=>{const rows=[CKH];chkDe().forEach(c=>rows.push([(S.users[c.uid]||{}).usuario||c.uid,c.fecha,...CHKF.map(f=>c[f[0]]??''),c.nota||'']));
 const t='\ufeff'+rows.map(r=>r.map(csvq).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='CHECKUPS.csv';a.click()};
 const chkBar=()=>`<div class="card"><h3>📥 Check-up en bloque</h3><small>Pasa aquí los datos del BIO RITMO Check-up (Technogym) o de tus mediciones. Una fila por cliente y fecha.</small><div class="r2b"><button onclick="A.chkfmt()">Descargar formato</button><button onclick="A.chkexp()">Exportar todo</button><label class="lbf">Importar CSV o Excel<input id="chi" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="A.chkimp(this)"></label></div></div>`;
-const chkForm=uid=>{const d=S.chkd||{};return`<div class="modal" onclick="if(event.target==this)A.chkx()"><div class="sheet vw"><div class="r"><h3>Nuevo check-up</h3><button onclick="A.chkx()">✕</button></div>
-<div class="f"><label>Fecha</label><input id="ck_f" type="date" value="${esc(d.fecha||ymd(new Date()))}">
-${J(CHKF,([k,n,un])=>`<label>${n}${un?' ('+un+')':''}</label><input id="ck_${k}" type="number" step="0.1" inputmode="decimal" value="${d[k]??''}">`)}
-<label>Nota</label><input id="ck_nota" value="${esc(d.nota||'')}"></div>
-<button class="gold" style="width:100%;margin-top:8px" onclick="A.chkg('${uid}')">Guardar check-up</button>
-<small>Déjalo en blanco si el reporte no trae ese dato. Datos del BIO RITMO Check-up de Technogym o de tu propia medición.</small></div></div>`};
+const CKG=[['Composición corporal',['peso','grasa','musculo','agua','edadMet','visceral','metab']],['Medidas (cm)',['cintura','cadera','pecho','brazo','muslo']]];
+const CKHINT={peso:'En la báscula, sin zapatos',grasa:'Del reporte del check-up',musculo:'Masa muscular total',agua:'Porcentaje de agua corporal',edadMet:'La que dice el reporte',visceral:'Nivel, sin unidad',metab:'Calorías en reposo',cintura:'A la altura del ombligo',cadera:'En la parte más ancha',pecho:'A la altura de los pezones',brazo:'Bíceps relajado',muslo:'Mitad del muslo'};
+const chkForm=uid=>{const d=S.chkd||{},u=S.users[uid]||{nombre:(BR.trainer||'Tú')};
+return`<div class="modal" onclick="if(event.target==this)A.chkx()"><div class="sheet vw"><div class="r"><h3>📏 Nuevo check-up</h3><button onclick="A.chkx()">✕</button></div>
+<small>${esc(u.nombre)} · copia los datos de su reporte. Deja en blanco lo que no tenga.</small>
+<label class="ckr ckd"><span>Fecha del check-up</span><input id="ck_f" type="date" value="${esc(d.fecha||ymd(new Date()))}"></label>
+${J(CKG,([g,ks])=>`<p class="ckh">${g}</p>`+J(ks,k=>{const f=CHKF.find(x=>x[0]==k);if(!f)return'';return`<label class="ckr"><span>${f[1]}${f[2]?` <i>(${f[2]})</i>`:''}<em>${CKHINT[k]||''}</em></span><input id="ck_${k}" type="number" step="0.1" inputmode="decimal" placeholder="—" value="${d[k]??''}"></label>`}))}
+<p class="ckh">Nota</p><input id="ck_nota" placeholder="Algo que quieras recordar de este check-up" value="${esc(d.nota||'')}">
+<button class="gold" style="width:100%;margin-top:14px;padding:14px" onclick="A.chkg('${uid}')">Guardar check-up</button>
+<small>Datos del BIO RITMO Check-up de Technogym o de tu propia medición.</small></div></div>`};
 const exProg=(RL)=>{const L=Object.values(RL||S.regL||{}).filter(r=>r.kg);const M={};
 L.forEach(r=>Object.entries(r.kg||{}).forEach(([k,v])=>{if(v===''||v==null||isNaN(+v))return;(M[k]=M[k]||{n:(r.nm||{})[k]||k,p:[]}).p.push({f:r.fecha,kg:+v})}));
 Object.values(M).forEach(o=>{o.p.sort((a,b)=>a.f>b.f?1:-1);o.p=o.p.filter((x,i,a)=>i==0||x.f!=a[i-1].f)});
