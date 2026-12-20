@@ -216,6 +216,44 @@ input[type=range]{width:100%;accent-color:var(--g);margin:4px 0 2px}
 .ckr.ckw{flex-direction:column;align-items:stretch;gap:6px}
 .ckr.ckw input{width:100%;text-align:left;font-size:14px;font-weight:400}
 .card>.ckh:first-of-type{margin-top:12px}
+.tgd{background:var(--s2);border:1px solid var(--b);border-radius:5px;padding:0 13px;margin:14px 0}
+.tgd>summary{list-style:none;cursor:pointer;padding:13px 0;font-weight:700;font-size:14.5px;display:flex;flex-direction:column;gap:2px}
+.tgd>summary::-webkit-details-marker{display:none}
+.tgd>summary small{color:var(--m);font-weight:400;font-size:11.5px}
+.tgd>*:last-child{margin-bottom:14px}
+.tgd2{border-top:1px solid var(--b);margin-top:8px;padding-top:4px}
+.tgd2>summary{list-style:none;cursor:pointer;padding:10px 0;color:var(--g);font-size:13px;font-weight:700}
+.tgd2>summary::-webkit-details-marker{display:none}
+.tgtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);border:1px solid var(--b);border-radius:5px;padding:3px;margin:10px 0}
+.tgtab{padding:9px 2px;font-size:11px;border-radius:4px;background:none;border:0;color:var(--m);font-weight:700}
+.tgtab.on{background:var(--g);color:#04141f}
+.tgsec{display:none}.tgsec.on{display:block}
+.tghint{font-size:12px;color:var(--m);margin:4px 0 10px;line-height:1.4}
+.bodywrap{display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--g) 13%,transparent),transparent 70%),repeating-linear-gradient(0deg,transparent 0 13px,color-mix(in srgb,var(--g) 5%,transparent) 13px 14px);border:1px solid var(--b);border-radius:5px;padding:10px 0;margin-bottom:10px;overflow:hidden}
+.bodyx{position:relative;width:100%;max-width:min(300px,78vw);aspect-ratio:540/878}
+.blay{position:absolute;inset:0;-webkit-mask:url(cuerpo.png) center/contain no-repeat;mask:url(cuerpo.png) center/contain no-repeat;pointer-events:none}
+.blay.base{background:color-mix(in srgb,var(--g) 46%,transparent)}
+.blay.hi{background:var(--g);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--g) 70%,transparent));transition:clip-path .22s ease}
+.bzn{position:absolute;inset:0;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+.bdot{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:color-mix(in srgb,var(--g) 30%,#000);border:1.5px solid var(--g);pointer-events:none;transition:.2s}
+.bdot.sel{background:var(--g);box-shadow:0 0 0 5px color-mix(in srgb,var(--g) 22%,transparent),0 0 12px var(--g);transform:scale(1.25)}
+.bodysvg{width:100%;max-width:330px;height:auto}
+.zchips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.zc{text-align:left;padding:9px 11px;border-radius:4px;background:var(--bg);border:1px solid var(--b);color:var(--t);line-height:1.25}
+.zc b{display:block;font-size:12.5px}
+.zc span{display:block;font-size:10.5px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zc.on{border-color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.zc.on b{color:var(--g)}
+.zc[data-z=tr]{grid-column:1/-1}
+.zpan{display:none}.zpan.on{display:block}
+.lrb{margin:12px 0}
+.lrt{font-size:13.5px;font-weight:700;margin:0 0 6px}.lrt i{font-style:normal;color:var(--m);font-weight:400}
+.lr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lr label{display:grid;gap:4px}
+.lr em{font-style:normal;font-size:10.5px;color:var(--m);letter-spacing:.06em;text-transform:uppercase}
+.lr input{text-align:center;font-size:17px;font-weight:700;padding:10px 4px}
+.lr input:placeholder-shown{font-weight:400}
 em.nb{background:var(--g);color:#04141f;font-style:normal;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;flex:none}
 #splash .sbx{max-width:520px;margin:0 auto;width:100%}
 .ck,.pe{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px}.ck{background:var(--g);color:#04141f;font-weight:800}.pe{border:1.5px dashed #1e5f7d;color:#38bdf8}
@@ -473,7 +511,7 @@ const mkBan=()=>BR.editable&&!(BR.trainer||'').trim()?`<div class="ban" style="b
 const mkHTML=()=>{if(!S.mk)return'';return`<div class="modal"><div class="sheet vw"><div class="r"><h3>🎨 Mi marca</h3><button onclick="A.mk(0)">✕</button></div><p><small>Así se verá tu app para tus clientes. Todo es opcional y lo puedes cambiar cuando quieras.</small></p><div class="f"><label><small>Tu nombre completo</small><input id="mk1" value="${esc(BR.trainer||'')}" placeholder="Ej. Ana Pérez"></label><label><small>Cómo te llaman tus clientes (para saludos)</small><input id="mk2" value="${esc(BR.first==='Tu entrenador'?'':BR.first||'')}" placeholder="Ej. Ana"></label><label><small>Gimnasio o lugar (opcional)</small><input id="mk3" value="${esc(BR.gym=='Mi gimnasio'?'':BR.gym||'')}" placeholder="Ej. Gym Fuerza"></label><label><small>Frase debajo del título (opcional)</small><input id="mk4" value="${esc(BR.tagline||'')}" placeholder="Bienestar y entrenamiento"></label><label><small>Color principal</small><input id="mk5" type="color" value="${BR.accent&&BR.accent[0]=='#'&&BR.accent.length==7?BR.accent:'#1b9366'}" style="height:46px;padding:4px"></label><label><small>Tu logo (opcional, cuadrado)</small><input id="mk6" type="file" accept="image/*" onchange="A.mkLogo(this)"></label>${BR.logo?`<img src="${BR.logo}" style="width:72px;height:72px;border-radius:5px;object-fit:cover">`:''}</div><div class="chips2"><button class="gold" onclick="A.mkSave()">Guardar</button><button onclick="A.mkReset()">Volver al logo general</button></div></div></div>`};
 const nomDe=c=>c&&S.users[c]?String(S.users[c].nombre||'').split(' ')[0]:null;
 const dmHTML=()=>S.dm?`<div class="modal" onclick="if(event.target==this)A.dmc()"><div class="sheet"><div class="r"><h3>Copiar ${fd(S.date)} a…</h3><button onclick="A.dmc()">✕</button></div><div class="r"><button onclick="A.dmsel('lv')">Marcar lunes a viernes</button><button onclick="A.dmsel('all')">Todos</button></div><div class="dots">${J([...Array(21)].map((_,i)=>dsh(S.date,i+1)),d=>`<label class="slot"><input type="checkbox" class="dmc" value="${d}"> ${fd(d)}</label>`)}</div><label class="r"><span>Incluir clientes asignados (sesiones fijas)</span><input type="checkbox" id="dmcli"></label><button class="gold" onclick="A.dupgo()">Copiar horario</button></div></div>`:'';
-const VER='v23c · 19 dic';
+const VER='v24 · 19 dic';
 const limpia=t=>String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/(\d)\s?[–-]\s?(\d)/g,'$1 a $2').replace(/\bml\b/g,'mililitros').replace(/[✓✔✗✘○●]/g,'').replace(/[·→•]/g,',').replace(/\s+/g,' ').trim();
 const ses=n=>`${n} ${n==1?'sesión':'sesiones'}`;
 const resumenTxt=()=>{const en=S.lang=='en',m=S.me||{},n=(m.nombre||'').split(' ')[0],t=ymd(new Date()),left=Math.max(0,(m.paquete||0)-(m.usadas||0)),p=dp(S.plan,t),nx=mine()[0],lib=d=>HOURS.filter(h=>sl(d,h).estado=='libre'&&ini(d,h)>Date.now()).map(h=>hm(h)),lh=lib(t),lm=lib(dsh(t,1)),c=curT(),ci=TRAMOS.indexOf(c),sem=wk().slice(-2).map(([a,b])=>S.hist.filter(h=>h.tipo=='sesion'&&h.fecha>=a&&h.fecha<=b).length),lst=a=>a.slice(0,5).join(', ')+(a.length>5?E(' y otros más',' and more'):''),ses=k=>en?`${k} ${k==1?'session':'sessions'}`:`${k} ${k==1?'sesión':'sesiones'}`,f=p&&p.foco!='Descanso'?(en?FOCOEN[p.foco]||p.foco:FOCO_TXT[p.foco]||p.foco):'';
@@ -527,7 +565,48 @@ const TGF=[['Composición corporal',[['peso','Peso','kg'],['imc','IMC',''],['tmb
 ['Segmental (grasa y masa libre de grasa)',[['gtr','Masa grasa tronco','kg'],['pgtr','% masa grasa tronco','%'],['ltr','Masa libre de grasa tronco','kg'],['gbi','Masa grasa brazo izquierdo','kg'],['pgbi','% masa grasa brazo izquierdo','%'],['lbi','Masa libre de grasa brazo izquierdo','kg'],['gbd','Masa grasa brazo derecho','kg'],['pgbd','% masa grasa brazo derecho','%'],['lbd','Masa libre de grasa brazo derecho','kg'],['gpi','Masa grasa pierna izquierda','kg'],['pgpi','% masa grasa pierna izquierda','%'],['lpi','Masa libre de grasa pierna izquierda','kg'],['gpd','Masa grasa pierna derecha','kg'],['pgpd','% masa grasa pierna derecha','%'],['lpd','Masa libre de grasa pierna derecha','kg']]],
 ['Movilidad',[['cui','Flexión lateral del cuello · izquierda','°'],['cud','Flexión lateral del cuello · derecha','°'],['hoi','Flexión del hombro · izquierda','°'],['hod','Flexión del hombro · derecha','°'],['cad','Flexión de la cadera','°'],['toi','Flexión dorsal del tobillo · izquierda','°'],['tod','Flexión dorsal del tobillo · derecha','°'],['smov','Score de movilidad (0–100)','']]],
 ['Fuerza',[['gmd','Fuerza de agarre · mano derecha','kg'],['gmi','Fuerza de agarre · mano izquierda','kg'],['sfue','Score de fuerza (0–100)','']]]];
-const tgForm=t=>`<details class="tgd"><summary><b>📊 Evaluación física BIO RITMO / Technogym (opcional · recomendado)</b></summary><p><small>Si te hiciste el escaneo en el gimnasio, copia aquí los valores de tu app Technogym. Mejora tus recomendaciones.</small></p><label>Fecha de la medición</label><input id="tgf" type="date" value="${t.fecha||''}">${J(TGF,([g,L])=>`<details class="tgd"><summary>${g}</summary><div class="tgg">${J(L,([k,l,u])=>`<label>${l}${u?' ('+u+')':''}<input id="tg_${k}" type="number" step="any" inputmode="decimal" value="${t[k]??''}"></label>`)}</div></details>`)}</details>`;
+const TGZ=[
+['tr','Tronco',['gtr','pgtr','ltr'],'11% 29% 49% 29%','left:50%;top:25%'],
+['bd','Brazo derecho',['gbd','pgbd','lbd'],'14% 70% 50% 0%','left:15%;top:33%'],
+['bi','Brazo izquierdo',['gbi','pgbi','lbi'],'14% 0% 50% 70%','left:85%;top:33%'],
+['pd','Pierna derecha',['gpd','pgpd','lpd'],'50% 51% 0% 28%','left:41%;top:72%'],
+['pi','Pierna izquierda',['gpi','pgpi','lpi'],'50% 28% 0% 51%','left:59%;top:72%']];
+const TGLB={gbi:'Masa grasa',pgbi:'% masa grasa',lbi:'Masa libre de grasa',gbd:'Masa grasa',pgbd:'% masa grasa',lbd:'Masa libre de grasa',gtr:'Masa grasa',pgtr:'% masa grasa',ltr:'Masa libre de grasa',gpi:'Masa grasa',pgpi:'% masa grasa',lpi:'Masa libre de grasa',gpd:'Masa grasa',pgpd:'% masa grasa',lpd:'Masa libre de grasa'};
+const TGU={gbi:'kg',pgbi:'%',lbi:'kg',gbd:'kg',pgbd:'%',lbd:'kg',gtr:'kg',pgtr:'%',ltr:'kg',gpi:'kg',pgpi:'%',lpi:'kg',gpd:'kg',pgpd:'%',lpd:'kg'};
+const TGPRI=['peso','imc','pgc','mme','mlg','act','tmb','score'];
+const TGPAR=[['Flexión lateral del cuello','cui','cud','°'],['Flexión del hombro','hoi','hod','°'],['Flexión dorsal del tobillo','toi','tod','°']];
+const tgIn=(k,l,u,t)=>`<label class="ckr"><span>${l}${u?` <i>(${u})</i>`:''}</span><input id="tg_${k}" type="number" step="any" inputmode="decimal" placeholder="—" value="${t[k]??''}"></label>`;
+const BODY=t=>`<div class="bodyx"><div class="blay base"></div><div class="blay hi" id="bhi" style="clip-path:inset(${TGZ[0][3]})"></div>
+${J(TGZ,([z,n,ks,ins,pos])=>`<button type="button" class="bzn ${z=='tr'?'sel':''}" data-z="${z}" style="clip-path:inset(${ins})" onclick="A.tgz('${z}')" aria-label="${n}"></button>`)}
+${J(TGZ,([z,n,ks,ins,pos])=>`<i class="bdot ${z=='tr'?'sel':''}" data-z="${z}" style="${pos}"></i>`)}
+</div>`;
+const tgForm=t=>`<details class="tgd"${S.tgo?' open':''} ontoggle="A.tgo(this.open)"><summary>📊 Evaluación física BIO RITMO / Technogym<small>Opcional · copia los valores de tu reporte</small></summary>
+<label class="ckr ckd"><span>Fecha de la medición</span><input id="tgf" type="date" value="${t.fecha||''}"></label>
+<div class="tgtabs">${J([['c','🧬 Composición'],['s','🧍 Cuerpo'],['m','🤸 Movilidad'],['f','✊ Fuerza']],([k,n])=>`<button type="button" class="tgtab ${k=='c'?'on':''}" data-s="${k}" onclick="A.tgt('${k}')">${n}</button>`)}</div>
+
+<div class="tgsec on" data-s="c">
+<p class="ckh">Lo principal</p>
+${J(TGPRI,k=>{const f=TGF[0][1].find(x=>x[0]==k);return f?tgIn(f[0],f[1],f[2],t):''})}
+<details class="tgd2"><summary>Ver los otros ${TGF[0][1].length-TGPRI.length} datos del reporte</summary>${J(TGF[0][1].filter(f=>!TGPRI.includes(f[0])),f=>tgIn(f[0],f[1],f[2],t))}</details>
+</div>
+
+<div class="tgsec" data-s="s">
+<p class="tghint">Toca una parte del cuerpo y llena sus 3 datos. Lo que escribas aparece sobre la figura.</p>
+<div class="bodywrap">${BODY(t)}</div>
+<div class="zchips">${J(TGZ,([z,n,ks])=>{const g=t[ks[0]],l=t[ks[2]];return`<button type="button" class="zc ${z=='tr'?'on':''}" data-z="${z}" onclick="A.tgz('${z}')"><b>${n}</b><span id="lab_${z}">${g!=null||l!=null?`${g??'—'} kg grasa · ${l??'—'} magra`:'sin datos'}</span></button>`})}</div>
+${J(TGZ,([z,n,ks])=>`<div class="zpan ${z=='tr'?'on':''}" data-z="${z}"><p class="ckh">${n}</p>${J(ks,k=>`<label class="ckr"><span>${TGLB[k]} <i>(${TGU[k]})</i></span><input id="tg_${k}" data-z="${z}" type="number" step="any" inputmode="decimal" placeholder="—" value="${t[k]??''}" oninput="A.tgm('${z}')"></label>`)}</div>`)}
+</div>
+
+<div class="tgsec" data-s="m">
+<p class="tghint">Grados de cada lado. Si solo mediste uno, deja el otro en blanco.</p>
+${J(TGPAR,([n,ki,kd,u])=>`<div class="lrb"><p class="lrt">${n} <i>(${u})</i></p><div class="lr"><label><em>Izquierda</em><input id="tg_${ki}" type="number" step="any" inputmode="decimal" placeholder="—" value="${t[ki]??''}"></label><label><em>Derecha</em><input id="tg_${kd}" type="number" step="any" inputmode="decimal" placeholder="—" value="${t[kd]??''}"></label></div></div>`)}
+${tgIn('cad','Flexión de la cadera','°',t)}${tgIn('smov','Score de movilidad','0–100',t)}
+</div>
+
+<div class="tgsec" data-s="f">
+<div class="lrb"><p class="lrt">Fuerza de agarre <i>(kg)</i></p><div class="lr"><label><em>Mano izquierda</em><input id="tg_gmi" type="number" step="any" inputmode="decimal" placeholder="—" value="${t.gmi??''}"></label><label><em>Mano derecha</em><input id="tg_gmd" type="number" step="any" inputmode="decimal" placeholder="—" value="${t.gmd??''}"></label></div></div>
+${tgIn('sfue','Score de fuerza','0–100',t)}
+</div></details>`;
 const readTg=old=>{const o={},f=document.getElementById('tgf')?.value;TGF.forEach(([,L])=>L.forEach(([k])=>{const e=document.getElementById('tg_'+k);if(e&&e.value!=='')o[k]=parseFloat(e.value)}));if(f)o.fecha=f;return Object.keys(o).length?o:(old||{})};
 const tgSum=t=>{if(!t||!Object.keys(t).filter(k=>k!='fecha').length)return'';const sc=(l,v)=>v!=null?`<div class="mb"><div class="r"><span>${l}</span><b>${v}/100</b></div><div class="bar"><i style="width:${Math.min(100,v)}%"></i></div></div>`:'';return`<div class="card"><h3>Mi evaluación BIO RITMO</h3>${t.fecha?`<small>Medido el ${fd(t.fecha)}</small>`:''}${sc('Score corporal',t.score)}${sc('Movilidad',t.smov)}${sc('Fuerza',t.sfue)}<div class="tiles">${J([['% grasa',t.pgc],['Músculo kg',t.mme],['TMB kcal',t.tmb],['IMC',t.imc]].filter(x=>x[1]!=null),x=>`<div><b>${x[1]}</b><small>${x[0]}</small></div>`)}</div></div>`};
 const CARDIO=[['Caminadora (trote suave)','10 min'],['Bicicleta estática','10 min'],['Elíptica','10 min'],['Escaladora (stairmaster)','8 min'],['Remo ergómetro','8 min'],['Caminata inclinada','10 min'],['Saltar la cuerda','3×1 min'],['Intervalos en bicicleta','8×30 s']];
@@ -1485,6 +1564,14 @@ const A=window.A={
  ckrp(v){S.ckn=$('#ckn')?.value||'';S.ckmt=$('#ckt')?.value||S.ckmt||'';S.ckrp=!!v;draw()},
  asm(k){S.asm=k;draw()},
  pgm(k){S.pgm=k;draw()},
+ tgo(v){S.tgo=v},
+ tgt(k){document.querySelectorAll('.tgsec').forEach(e=>e.classList.toggle('on',e.dataset.s==k));document.querySelectorAll('.tgtab').forEach(e=>e.classList.toggle('on',e.dataset.s==k))},
+ tgz(z){document.querySelectorAll('.zpan').forEach(e=>e.classList.toggle('on',e.dataset.z==z));document.querySelectorAll('.zc').forEach(e=>e.classList.toggle('on',e.dataset.z==z));
+  document.querySelectorAll('.bzn,.bdot').forEach(e=>e.classList.toggle('sel',e.dataset.z==z));
+  const Z=TGZ.find(x=>x[0]==z),h=$('#bhi');if(Z&&h)h.style.clipPath='inset('+Z[3]+')';
+  const p=document.querySelector('.zpan.on');if(p)p.scrollIntoView({block:'nearest',behavior:'smooth'})},
+ tgm(z){const Z=TGZ.find(x=>x[0]==z);if(!Z)return;const g=$('#tg_'+Z[2][0])?.value,l=$('#tg_'+Z[2][2])?.value,e=$('#lab_'+z);
+  if(e)e.textContent=((g!==''&&g!=null?(+g)+' kg grasa':'')+(l!==''&&l!=null?(g!==''&&g!=null?' · ':'')+(+l)+' magra':''))||'sin datos'},
  nst(k,v,id){S.nst={...(S.nst||{}),[k]:v};S.nstId=id;draw()},
  nrst(id){S.nst=null;draw()},
  async npre(id){const p=gwPfId(id),o=p.objetivo||'';if(!o)return alert('Primero ponle un objetivo en su ficha.');const st=nzSt(p);
