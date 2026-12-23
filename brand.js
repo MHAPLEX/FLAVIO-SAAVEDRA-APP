@@ -13,9 +13,12 @@ window.BRAND={
   hours:{0:[8,14],1:[5,23],2:[5,23],3:[5,23],4:[5,23],5:[5,22],6:[7,15]},
   hoursText:'Lun–Jue 5:00–23:00 · Vie 5:00–22:00 · Sáb 7:00–15:00 · Dom 8:00–14:00',
   accent:'#38bdf8',
-  feriados:['12-25','12-31'],   // días que el gimnasio no abre (mes-día)
-  // Comunicado por defecto (si publicas otro desde la app, se usa ese)
-  comunicado:{desde:'2026-12-23',hasta:'2026-12-27',
-    txt:'Hola 👋 Del miércoles 23 al domingo 27 de diciembre estaré de viaje en Huancayo, así que esos días no habrá sesiones. Disculpa las molestias por mi ausencia: vuelvo el lunes 28 con todo 💪.\nRecuerda que el 25 y el 31 de diciembre el gimnasio no abre por fiestas. Si quieres reprogramar alguna sesión, escríbeme por aquí. ¡Felices fiestas! 🎄 — Flavio',
-    txtEn:'Hi 👋 From Wednesday, December 23 to Sunday, December 27 I will be traveling to Huancayo, so there will be no sessions on those days. Sorry for the inconvenience: I\'ll be back on Monday the 28th, ready to go 💪.\nPlease note the gym is closed on December 25 and 31 for the holidays. If you want to reschedule a session, message me here. Happy holidays! 🎄 — Flavio'}
+  feriados:['12-25','01-01'],   // días que el gimnasio no abre (mes-día)
+  horasEsp:{'12-24':[6,15],'12-31':[6,15]},   // horario especial del gimnasio ese día [abre, cierra]
+  // Comunicado por defecto (si publicas otro desde la app con la misma versión v, se usa ese)
+  comunicado:{v:2,desde:'2026-12-23',hasta:'2026-12-27',tit:'¡Feliz Navidad! 🎄 Mi ausencia y horarios por fiestas',
+    txt:'¡Hola! 👋 Del miércoles 23 al domingo 27 de diciembre estaré de viaje en Huancayo, así que esos días no tendremos sesiones. Gracias por tu paciencia y disculpa las molestias: regreso el lunes 28 con toda la energía 💪.\n\nHorarios de BIO RITMO por fiestas:\n• 24 y 31 de diciembre: de 6:00 am a 3:00 pm\n• 25 de diciembre y 1 de enero: cerrado\n\nTu rutina sigue en la app para que entrenes por tu cuenta y anotes tus cargas. Si quieres reprogramar una sesión, escríbeme por aquí.\n\nTe deseo una feliz Navidad y un próspero Año Nuevo junto a los tuyos 🎁✨\n— Flavio',
+    txtEn:'Hi! 👋 From Wednesday, December 23 to Sunday, December 27 I will be traveling to Huancayo, so we won\'t have sessions on those days. Thank you for your patience and sorry for the inconvenience: I\'ll be back on Monday the 28th, full of energy 💪.\n\nBIO RITMO holiday hours:\n• December 24 and 31: 6:00 am to 3:00 pm\n• December 25 and January 1: closed\n\nYour routine is still in the app so you can train on your own and log your loads. If you want to reschedule a session, message me here.\n\nI wish you a merry Christmas and a happy New Year with your loved ones 🎁✨\n— Flavio'},
+  // Anuncios por defecto (los editas en el panel 📣 Anuncios)
+  anuncios:[{id:'fiestas',tit:'Horarios por fiestas',txt:'24 y 31 de diciembre: de 6:00 am a 3:00 pm.\n25 de diciembre y 1 de enero no habrá atención.\n¡Felices fiestas! 🎄',txtEn:'December 24 and 31: 6:00 am to 3:00 pm.\nClosed on December 25 and January 1.\nHappy holidays! 🎄',img:'anuncio-fiestas.jpg',desde:'2026-12-18',hasta:'2027-01-01',on:true}]
 };
