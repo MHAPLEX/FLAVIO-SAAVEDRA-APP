@@ -1,5 +1,5 @@
 /* Diccionario de la asistente del entrenador.
-   Marcadores: {n} nombre del entrenador · {c} cliente · {h} hora · {k} cantidad · {m} minutos
+   Marcadores: {n} nombre del entrenador · {nf} nombre completo (para avisos serios) · {c} cliente · {h} hora · {k} cantidad · {m} minutos
    {q} sesiones que quedan · {d} días · {f} rutina · {mot} motivo
    {o} o/a · {el} el/la · {un} un/una · {rey} rey/reina · {campeon} campeón/campeona */
 window.ASIS={
@@ -23,22 +23,22 @@ estado:{
 agenda:['Hoy tienes {ks}.','Tu agenda de hoy tiene {ks}.','Son {ks} en total hoy.','Esto es lo que tienes hoy, {ks}.','Hoy atiendes {ks}.','La agenda marca {ks} para hoy.'],
 asisOk:['Todos tus clientes de hoy confirmaron.','Asistencia perfecta: todos confirmaron.','Nadie ha cancelado; todos confirmados.','Todos dijeron que vienen. ¡Excelente!','Confirmación completa de todos tus clientes.'],
 asisPend:['Todavía no confirman: {cs}.','Falta que confirmen {cs}.','Aún no responden {cs}.','Sin confirmar todavía: {cs}.','No han dicho si vienen: {cs}.'],
-noviene:['{c} avisó que no vendrá. Motivo: {mot}.','{c} no puede venir hoy por {mot}.','Baja de hoy: {c}, por {mot}.','{c} canceló su sesión de hoy ({mot}).','{c} no viene hoy; dijo que por {mot}.'],
+noviene:['{c} avisó que no vendrá. Motivo: {mot}.','{c} no puede venir hoy por {mot}.','Baja de hoy: {c}, por {mot}.','{nf}, {c} canceló su sesión de hoy ({mot}).','{c} no viene hoy; dijo que por {mot}.'],
 mood:{
  cansado:['{c} llega cansad{oc} hoy; quizá convenga bajar un poco la intensidad.','Ojo: {c} dice que está cansad{oc}.','{c} reportó cansancio. La app ya le ajustó las cargas.','{c} viene con poca energía hoy.'],
- dolor:['Atención: {c} reportó dolor o molestia. Revísal{oc} antes de cargar.','{c} llega con molestias; adapta su rutina.','Cuidado con {c}: tiene dolor o molestia hoy.','{c} dice que le duele algo; conviene preguntarle antes de empezar.'],
- animo:['{c} está sin ánimo hoy; un mensajito tuyo le haría bien.','{c} anda bajoneado hoy. Tu motivación es clave.','{c} reportó poco ánimo. Dale un empujón extra.','{c} no está en su mejor día de ánimo.']},
-solic:['Tienes {k} solicitudes pendientes.','Hay {k} solicitudes esperando tu respuesta.','{k} solicitudes por revisar.','Te esperan {k} solicitudes.','Ojo: {k} solicitudes sin responder.'],
+ dolor:['Atención, {nf}: {c} reportó dolor o molestia. Revísal{oc} antes de cargar.','{nf}, {c} llega con molestias; adapta su rutina.','Cuidado, {nf}: {c} tiene dolor o molestia hoy.','{c} dice que le duele algo, {nf}; conviene preguntarle antes de empezar.'],
+ animo:['{nf}, {c} está sin ánimo hoy; un mensajito tuyo le haría bien.','{c} anda bajoneado hoy. Tu motivación es clave.','{c} reportó poco ánimo. Dale un empujón extra.','{c} no está en su mejor día de ánimo.']},
+solic:['Tienes {k} solicitudes pendientes.','Hay {k} solicitudes esperando tu respuesta.','{k} solicitudes por revisar.','Te esperan {k} solicitudes.','Ojo, {nf}: {k} solicitudes sin responder.','{nf}, hay {k} solicitudes esperando tu respuesta.'],
 solic1:['Tienes 1 solicitud pendiente.','Hay una solicitud esperando tu respuesta.','Una solicitud por revisar.','Te espera 1 solicitud.'],
 sinSolic:['No tienes solicitudes pendientes.','Solicitudes al día.','Cero solicitudes por revisar.','Nada pendiente en solicitudes.'],
 msgs:['Tienes {k} mensajes sin leer.','Hay {k} mensajes nuevos de tus clientes.','{k} mensajes esperan tu respuesta.','Te escribieron {k} veces y aún no lo lees.','Bandeja con {k} mensajes sin leer.'],
 msgs1:['Tienes 1 mensaje sin leer.','Hay un mensaje nuevo esperándote.','Te escribieron y aún no lo lees.'],
-paq:['A {c} le quedan {qs} de su paquete.','{c} está por terminar su paquete: le quedan {qs}.','Paquete casi terminado: {c}, {qs}.','Ojo con {c}: solo le quedan {qs}.','{c} necesita renovar pronto; le quedan {qs}.'],
-paq0:['{c} ya terminó su paquete.','El paquete de {c} llegó a cero.','{c} no tiene sesiones disponibles; toca renovar.'],
-abono:['{c} avisó que ya pagó. Revisa tu WhatsApp y renueva.','Pago reportado por {c}: confírmalo y renueva su paquete.','{c} dice que abonó; falta que renueves su paquete.'],
-inactivo:['{c} no entrena hace {d} días.','Hace {d} días que no veo a {c} entrenar.','{c} lleva {d} días sin actividad.','{c} anda desaparecid{oc}: {d} días sin entrenar.'],
+paq:['A {c} le {qv} de su paquete.','{c} está por terminar su paquete: le {qv}.','Paquete casi terminado: {c}, {qs}.','Ojo, {nf}: a {c} solo le {qv}.','{c} necesita renovar pronto; le {qv}.'],
+paq0:['{nf}, {c} ya terminó su paquete.','El paquete de {c} llegó a cero.','{c} no tiene sesiones disponibles, {nf}; toca renovar.'],
+abono:['{nf}, {c} avisó que ya pagó. Revisa tu WhatsApp y renueva.','Pago reportado por {c}, {nf}: confírmalo y renueva su paquete.','{c} dice que abonó, {nf}; falta que renueves su paquete.'],
+inactivo:['{nf}, {c} no entrena hace {d} días.','Hace {d} días que no veo a {c} entrenar.','Atención, {nf}: {c} lleva {d} días sin actividad.','{c} anda desaparecid{oc}: {d} días sin entrenar.'],
 inactivo0:['{c} todavía no registra ningún entrenamiento.','No tengo entrenamientos de {c} todavía.'],
-sinPlan:['{c} no tiene plan de entrenamiento.','Falta armarle el plan a {c}.','{c} todavía no tiene rutina asignada.'],
+sinPlan:['{c} no tiene plan de entrenamiento.','{nf}, falta armarle el plan a {c}.','{c} todavía no tiene rutina asignada.'],
 anam:['La anamnesis de {c} está al {k}%.','{c} no termina su anamnesis ({k}%).','Falta completar la anamnesis de {c}: va {k}%.'],
 datos:['A {c} le faltan datos: {f}.','{c} no llenó todos sus datos ({f}).','Datos incompletos de {c}: {f}.'],
 chk:['El último check-up de {c} fue hace {d} días.','{c} necesita un nuevo check-up: el último fue hace {d} días.','Toca evaluar a {c}: {d} días desde su último check-up.'],
@@ -64,7 +64,7 @@ env:{
  cansado:['Hola {c}, vi que llegas cansad{oc}. Hoy bajamos un poco la carga y vamos tranquilos 💪','{c}, tranqui: entrenar cansad{oc} con cabeza también suma. Hoy ajustamos todo 🙌','Hola {c}, hoy trabajamos a tu ritmo. Lo importante es moverse 💙','{c}, gracias por avisar que estás cansad{oc}. Hoy lo hacemos más suave 😉','Ánimo {c}, aunque sea a medio gas, venir ya es ganar 💪','{c}, descansa bien esta noche; hoy cuidamos la intensidad 🙌'],
  dolor:['Hola {c}, vi que tienes una molestia. Cuéntame dónde te duele y adaptamos la rutina 🙏','{c}, gracias por avisar. Hoy evitamos lo que te moleste; avísame cualquier dolor 💙','Hola {c}, con molestias no forzamos nada. Ajustamos la rutina para hoy 💪','{c}, si el dolor es fuerte mejor descansa y me avisas. Si es leve, adaptamos 🙌','Hola {c}, ¿dónde sientes la molestia? Así preparo algo seguro para ti 🙏'],
  animo:['Hola {c} 💙 Hay días difíciles, pero cada paso cuenta. Aquí estoy para ayudarte.','{c}, aunque hoy no tengas ánimo, ya llegaste lejos. ¡Vamos juntos! 💪','Hola {c}, entrenar ayuda a levantar el ánimo. Hoy lo hacemos con calma 🙌','{c}, no estás sol{oc} en esto. Hoy te acompaño en cada serie 💙','Hola {c}, recuerda por qué empezaste. Estoy orgullos{o} de tu avance 💪','{c}, un día bajo no borra todo tu progreso. ¡A darle! 🔥'],
- renovar:['Hola {c} 👋 Te quedan {qs} de tu paquete. ¿Te reservo el siguiente para no cortar tu progreso? 💪','{c}, ya casi terminas tu paquete (te quedan {qs}). ¿Renovamos? 🙌','Hola {c}, solo te quedan {qs}. Renovar a tiempo asegura tus horarios 😉','{c}, vamos súper bien. Te quedan {qs}; avísame para renovar 💪','Hola {c}, tu paquete está por terminar ({qs}). ¿Seguimos con todo? 🔥'],
+ renovar:['Hola {c} 👋 Te {qv} de tu paquete. ¿Te reservo el siguiente para no cortar tu progreso? 💪','{c}, ya casi terminas tu paquete (te {qv}). ¿Renovamos? 🙌','Hola {c}, solo te {qv}. Renovar a tiempo asegura tus horarios 😉','{c}, vamos súper bien. Te {qv}; avísame para renovar 💪','Hola {c}, tu paquete está por terminar ({qs}). ¿Seguimos con todo? 🔥'],
  inactivo:['Hola {c} 👋 Hace unos días que no te veo. ¿Todo bien? Te espero para retomar 💪','{c}, te extraño en el gimnasio. ¿Agendamos tu próxima sesión? 🙌','Hola {c}, ¿cómo vas? Volvamos a la rutina poco a poco 💙','{c}, tu progreso te está esperando. ¿Cuándo retomamos? 🔥','Hola {c}, solo quería saber cómo estás. Cuando puedas, retomamos 💪'],
  anamnesis:['Hola {c} 👋 Completa tu anamnesis en Nutrición (toma 5 minutos) para armarte tu plan 🥗','{c}, me falta tu anamnesis para tu plan de comidas. ¿La llenas hoy? 🙏','Hola {c}, llena tu anamnesis en la app y te preparo tu menú 🥗','{c}, con tu anamnesis completa tu plan sale mucho más exacto 💪'],
  datos:['Hola {c} 👋 Completa tus datos en "Mis datos" para calcular bien tu plan 💪','{c}, te faltan algunos datos en la app ({f}). ¿Los completas? 🙏','Hola {c}, actualiza tus datos para que tu progreso se vea mejor 📈'],
