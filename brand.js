@@ -13,6 +13,7 @@ window.BRAND={
   hours:{0:[8,14],1:[5,23],2:[5,23],3:[5,23],4:[5,23],5:[5,22],6:[7,15]},
   hoursText:'Lun–Jue 5:00–23:00 · Vie 5:00–22:00 · Sáb 7:00–15:00 · Dom 8:00–14:00',
   accent:'#38bdf8',
+  ciudad:'Lima',
   feriados:['12-25','01-01'],   // días que el gimnasio no abre (mes-día)
   horasEsp:{'12-24':[6,15],'12-28':[5,18],'12-29':[5,18],'12-30':[5,18],'12-31':[6,18]},   // horario especial del gimnasio ese día [abre, cierra]
   // Comunicado por defecto (si publicas otro desde la app con la misma versión v, se usa ese)
